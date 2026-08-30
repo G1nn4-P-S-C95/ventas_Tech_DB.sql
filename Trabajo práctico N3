@@ -1,0 +1,94 @@
+--Crear base de datos Ventas_Tech_DB-- Comentarios
+CREATE DATABASE Ventas_Tech_DB;
+--usar base de datos correspondiente--
+USE Ventas_Tech_DB;
+
+--Crearemosla tabla categoria--
+CREATE TABLE Categorias (
+id_categoria INT PRIMARY KEY,
+nombre_categoria VARCHAR(50) NOT NULL,
+descripcion VARCHAR(200)
+);
+
+--Crearemos tabla clientes--
+CREATE TABLE clientes (
+id_cliente INT PRIMARY KEY,
+nombre VARCHAR(100) NOT NULL,
+email VARCHAR(100) UNIQUE,
+ciudad VARCHAR(50),
+fecha_registro DATE NOT NULL
+);
+
+--Creamos tabla de productos--
+CREATE TABLE productos (
+id_producto INT PRIMARY KEY,
+nombre_producto VARCHAR(100) NOT NULL,
+id_categoria INT,
+precio DECIMAL(10,2) NOT NULL,
+stock INT DEFAULT 0,
+activo TINYINT DEFAULT 1,
+
+FOREIGN KEY (id_categoria)
+REFERENCES categorias(id_categoria)
+);
+
+--Crearemos tabla de ventas--
+CREATE TABLE ventas (
+id_ventas INT PRIMARY KEY,
+id_cliente INT,
+id_producto INT,
+cantidad INT NOT NULL,
+precio_unitario DECIMAL(10,2) NOT NULL,
+fecha_venta DATE NOT NULL,
+
+FOREIGN KEY (id_cliente)
+REFERENCES clientes (id_cliente),
+
+FOREIGN KEY (id_producto)
+REFERENCES productos (id_producto),
+);
+
+--Insertaremos las categorias--
+INSERT INTO categorias VALUES
+(1, 'computación', 'Laptops, PCs y monitores'),
+(2, 'Accesorios' , 'Periféricos y complementos'),
+(3, 'Audio' , 'Auriculares y parlantes'),
+(4, 'Almacenamiento' , 'Discos y memorias');
+
+--Insertamos los clientes--
+INSERT INTO clientes VALUES
+(1, 'Maria Lopez' , 'maria@gmail.com' , 'Buenos Aires' , CONVERT(DATE, '20240105', 112)),
+(2, 'Carlos Ruiz' , 'Carlitos2@gmail.es' , 'Córdoba' , CONVERT(DATE, '20240110', 112)),
+(3, 'Ana Gomez' , 'Anita55@gmail.com' , 'Rosario' , CONVERT(DATE, '20240201', 112)),
+(4, 'Pedro Sanz' , 'Pedro@gmail.com' , 'Mendoza' , CONVERT(DATE, '20240215', 112)),
+(5, 'Laura Torres' , 'Laulau@gmail.com' , 'Tucumán' , CONVERT(DATE, '20240301', 112));
+
+--Insertaremos los productos--
+INSERT INTO productos
+(id_producto, nombre_producto, id_categoria, precio, stock, activo)
+VALUES
+(1, 'Laptop Pro 15' , 1 , 1200.00 , 15 , 1),
+(2, 'Mouse Inalámbrico', 2 , 28.00 , 80 , 1),
+(3, 'Monitor 4K 27' , 1 , 450.00 , 12 , 1),
+(4, 'Auriculares BT Pro' , 3 , 120.00 , 35 , 1),
+(5, 'SSD Externo 1TB' , 4 , 130.00 , 18 , 1),
+(6, 'Tecládo Mecánico' , 2 , 95.00 , 40  , 1);
+
+--Insertaremos las ventas--
+INSERT INTO ventas VALUES
+(1, 1, 1, 2, 1200.00, CONVERT(DATE, '20240305')),
+(2, 2, 2, 5, 28.00, CONVERT(DATE, '20240306')),
+(3, 3, 3, 1, 450.00, CONVERT(DATE, '20240307')),
+(4, 1, 4, 2, 120.00, CONVERT(DATE, '20240308')),
+(5, 4, 5, 3, 130.00, CONVERT(DATE, '20240310')),
+(6, 2, 6, 4, 95.00, CONVERT(DATE, '20240311')),
+(7, 5, 1, 1, 1200.00, CONVERT(DATE, '20240312')),
+(8, 3, 2, 8, 28.00, CONVERT(DATE, '20240313')),
+(9, 4, 4, 1, 120.00, CONVERT(DATE, '20240314')),
+(10, 5, 3, 2, 450.00, CONVERT(DATE, '20240315'));
+
+--Vamos a verificar--
+SELECT * FROM categorias;
+SELECT * FROM clientes;
+SELECT * FROM productos;
+SELECT * FROM ventas;
